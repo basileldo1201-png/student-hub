@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Back Line Student Hub</title>
+<meta name="claude:search" content="Back Line Student Hub is a study tracker for students. Log test scores and see subject averages, track assignments and deadlines, follow project progress, and write emails to teachers from templates. Dark green night-vision dashboard look. Data stays in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#030805;--deep:#06120a;--g:#46e378;--gh:#7cff9e;--paper:#e9fff0;--mute:#86c79a;--line:rgba(124,255,158,.2);--bad:#ff8a7a;--d:'Archivo','Arial Narrow',sans-serif;--s:'Inter',system-ui,sans-serif;--pad:clamp(16px,4vw,48px);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font:16px/1.5 var(--s);-webkit-font-smoothing:antialiased;min-height:100vh;background-image:radial-gradient(60% 40% at 80% 0,rgba(70,227,120,.12),transparent)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.45;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+::selection{background:var(--g);color:var(--ink)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(3,10,6,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:12px var(--pad);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font:800 17px var(--d);font-stretch:125%;text-transform:uppercase}.logo i{color:var(--gh);font-style:normal}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tab{padding:9px 14px;border:1px solid transparent;border-radius:3px;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--mute)}
+.tab:hover{color:var(--paper)}.tab.on{background:var(--paper);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:36px var(--pad) 90px}
+h1{font:800 clamp(34px,5.4vw,72px)/.9 var(--d);font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em}h1 em{font-style:normal;color:var(--gh)}
+.sub{margin:12px 0 30px;color:var(--mute);max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.stat{border:1px solid var(--line);border-radius:4px;padding:18px;background:rgba(124,255,158,.04)}
+.stat small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.stat b{display:block;margin-top:6px;font:700 clamp(28px,3.4vw,44px)/1 var(--d);font-stretch:112%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{border:1px solid var(--line);border-radius:4px;padding:20px;margin-bottom:20px}
+.box h2{font:700 15px var(--d);font-stretch:125%;text-transform:uppercase;letter-spacing:.03em;margin-bottom:14px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+input,select,textarea{background:var(--deep);border:1px solid var(--line);border-radius:3px;padding:10px 12px;min-width:0;flex:1 1 130px}
+textarea{flex:1 1 100%;min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--g)}
+.btn{padding:10px 18px;border-radius:3px;background:var(--g);color:var(--ink);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:13px;display:inline-block}.btn:hover{background:var(--gh)}
+.ghost{padding:8px 12px;border:1px solid var(--line);border-radius:3px;font-size:13px;color:var(--mute)}.ghost:hover{color:var(--paper);border-color:var(--g)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}
+.item .t{flex:1;min-width:0}.item .t b{display:block;overflow-wrap:anywhere}.item .t small{color:var(--mute)}
+.item.done .t b{text-decoration:line-through;color:var(--mute)}
+.chk{width:22px;height:22px;flex:none;border:1px solid var(--g);border-radius:3px;display:grid;place-items:center;color:var(--ink)}.done .chk{background:var(--g)}
+.tag{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:3px;white-space:nowrap}.tag.bad{color:var(--bad);border-color:var(--bad)}.tag.ok{color:var(--gh);border-color:var(--gh)}
+.x{color:var(--mute);width:28px;height:28px}.x:hover{color:var(--bad)}
+.meter{height:6px;background:rgba(124,255,158,.15);border-radius:3px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--g)}
+.sc{font:700 22px var(--d);font-stretch:112%;min-width:64px;text-align:right}
+.empty{color:var(--mute);padding:10px 0;font-size:15px}
+.pr{padding:16px 0;border-top:1px solid var(--line)}.pr:first-of-type{border-top:0}.pr .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pr input[type=range]{flex:2 1 160px;padding:0;accent-color:#46e378}.pr select{flex:0 1 130px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.foot{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:13px;align-items:center}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.tabs{margin-left:0;width:100%}.tab{flex:1;text-align:center;padding:9px 4px;font-size:12px}}
+.box{background:linear-gradient(160deg,rgba(124,255,158,.07),rgba(124,255,158,.015));transition:border-color .3s}.box:hover{border-color:rgba(124,255,158,.4)}
+.stat{position:relative;overflow:hidden}.stat::after{content:'';position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(70,227,120,.25),transparent)}
+#app>*{animation:up .5s cubic-bezier(.16,1,.3,1) both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.ring{width:96px;height:96px;flex:none}.ring circle{fill:none;stroke-width:8}.ring .bg{stroke:rgba(124,255,158,.15)}.ring .fg{stroke:var(--g);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:20px;padding:22px;border:1px solid var(--line);border-radius:6px;background:radial-gradient(80% 140% at 100% 0,rgba(70,227,120,.2),transparent),var(--deep)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:20px}.day{border:1px solid var(--line);border-radius:4px;padding:10px 4px;text-align:center;font-size:12px;color:var(--mute)}.day b{display:block;font:700 20px var(--d);color:var(--paper)}.day.t{border-color:var(--g)}.day.has{background:rgba(70,227,120,.16)}.day i{display:block;font-style:normal;color:var(--gh);min-height:1.2em}
+.timer{font:800 56px/1 var(--d);font-stretch:112%;text-align:center;margin:6px 0 16px;font-variant-numeric:tabular-nums}.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.seg .ghost.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.res{margin-top:12px;padding:12px;border-left:2px solid var(--g);background:rgba(70,227,120,.08);border-radius:0 4px 4px 0;font-size:15px}
+.spark{width:100%;height:auto;display:block}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--g);color:var(--ink);padding:10px 18px;border-radius:3px;font-weight:600;z-index:120;animation:up .3s both}
+@media(max-width:800px){.hero{padding:16px}.week{gap:4px}}
+.md{font-size:15.5px;line-height:1.6}.md h4{font:700 15px var(--d);font-stretch:125%;text-transform:uppercase;margin:14px 0 6px;color:var(--gh)}.md ul{padding-left:20px;margin:6px 0}.md li{margin:3px 0}
+.cite{display:inline-grid;place-items:center;min-width:18px;height:18px;margin:0 2px;border:1px solid var(--g);border-radius:3px;font-size:11px;color:var(--gh);vertical-align:1px}
+.lg{display:block;margin-top:12px;color:var(--mute);font-size:12px}
+.fc{width:100%;min-height:170px;padding:24px;border:1px solid var(--g);border-radius:6px;background:radial-gradient(80% 120% at 100% 0,rgba(70,227,120,.18),transparent),var(--deep);font:700 22px/1.2 var(--d);font-stretch:112%;text-align:center;display:grid;gap:10px;place-content:center;margin-bottom:12px}.fc small{font:400 12px var(--s);color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:3px}.opt:hover{border-color:var(--g)}.opt.ok{background:rgba(70,227,120,.2);border-color:var(--g)}.opt.no{border-color:var(--bad);color:var(--bad)}
+#nbchat{max-height:340px;overflow:auto;display:grid;gap:10px}.msg{padding:10px 14px;border-radius:4px;max-width:92%}.msg.u{justify-self:end;background:var(--g);color:var(--ink)}.msg.a{border:1px solid var(--line);background:rgba(124,255,158,.05)}
+mark{background:rgba(70,227,120,.35);color:var(--paper);border-radius:2px;padding:0 2px}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo"><i>◐</i> Back Line · Student Hub</div>
+<div class="tabs" id="tabs"></div></div></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='backline-hub';
+let S={scores:[],tasks:[],projects:[],contacts:[],me:''},T='home';
+try{const v=localStorage.getItem(KEY);if(v)S={...S,...JSON.parse(v)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const days=due=>Math.round((new Date(due+'T00:00:00')-today())/864e5);
+const pct=s=>s.max>0?Math.round(s.score/s.max*100):0;
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const due=t=>{const n=days(t.due);return t.done?['Done','ok']:n<0?[Math.abs(n)+'d overdue','bad']:n===0?['Due today','bad']:n<=3?['In '+n+'d','bad']:['In '+n+'d','']};
+let TF='all',TQ='',TM={s:1500,on:0,id:0};
+const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
+const ring=p=>`<svg class="ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="${264-264*p/100}"/></svg>`;
+function hero(a){const done=S.tasks.filter(t=>t.done).length,tot=S.tasks.length;
+ return `<div class="hero">${ring(a||0)}<div><small style="color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-size:12px">${greet()}${S.me?', '+esc(S.me):''}</small><div style="font:800 clamp(24px,3vw,38px)/1.05 var(--d);font-stretch:125%;text-transform:uppercase;margin-top:6px">${a==null?'Log your first score':a+'% average'}</div><p style="color:var(--mute);margin-top:6px">${tot?done+' of '+tot+' assignments done':'Add assignments to start tracking progress.'}</p></div></div>`}
+function weekStrip(){return `<div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=new Date(today().getTime()+864e5*i),k=iso(d),n=S.tasks.filter(t=>!t.done&&t.due===k).length;return `<div class="day ${i?'':'t'} ${n?'has':''}">${d.toLocaleDateString('en-GB',{weekday:'short'})}<b>${d.getDate()}</b><i>${n?n+' due':''}</i></div>`}).join('')}</div>`}
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function timerBox(){return `<div class="box"><h2>Focus timer</h2><div class="timer" id="tm">${mmss(TM.s)}</div><div class="btns"><button class="btn" data-act="tstart">${TM.on?'Pause':'Start'}</button><button class="ghost" data-act="t25">25 min</button><button class="ghost" data-act="t5">5 min break</button></div></div>`}
+function tset(s){clearInterval(TM.id);TM.on=0;TM.s=s;render()}
+function tstart(){if(TM.on){clearInterval(TM.id);TM.on=0;render();return}TM.on=1;TM.id=setInterval(()=>{TM.s--;const e=$('#tm');if(e)e.textContent=mmss(TM.s);if(TM.s<=0){clearInterval(TM.id);TM.on=0;TM.s=1500;toast('Time is up. Take a break.');render()}},1000);render()}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+function trend(){const l=[...S.scores].sort((a,b)=>a.date.localeCompare(b.date));if(l.length<2)return '';const P=l.map(pct),w=600,h=100,x=i=>12+i*(w-24)/(P.length-1),y=v=>h-10-(v/100)*(h-20);
+ return `<div class="box"><h2>Score trend</h2><svg class="spark" viewBox="0 0 ${w} ${h}"><polyline points="${P.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="#46e378" stroke-width="2.5"/>${P.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#7cff9e"/>`).join('')}</svg></div>`}
+function target(){return `<div class="box"><h2>Target calculator</h2><form onsubmit="return false"><input id="tg" type="number" min="1" max="100" placeholder="Goal average %"><input id="tn" type="number" min="1" value="1" placeholder="Tests left"><input id="tw" type="number" min="1" value="100" placeholder="Out of"><button class="btn" data-act="calc">Calculate</button></form><div id="tr" class="res" style="display:none"></div></div>`}
+function calc(){const P=S.scores.map(pct),g=+$('#tg').value,m=+$('#tn').value||1,o=+$('#tw').value||100,r=$('#tr');r.style.display='block';if(!g){r.textContent='Enter a goal average first.';return}const q=(g*(P.length+m)-P.reduce((a,b)=>a+b,0))/m,s=m>1?'s':'';r.textContent=q>100?`You would need ${Math.round(q)}% on each of the next ${m} test${s}, which is above full marks. Try a lower goal or more tests.`:q<=0?'You are already above that goal.':`Score about ${Math.ceil(q)}% (${Math.ceil(q*o/100)}/${o}) on each of the next ${m} test${s} to average ${g}%.`}
+S.src=S.src||[];S.cards=S.cards||[];let OUT={},NQ='';
+const STOP=new Set('the a an and or but of to in on at for with by from as is are was were be been it this that these those which who what when where how not no we you they he she his her their our your its than then so if into about over also can will would should could have has had do does did there here more most other some such only very'.split(' '));
+const sents=t=>(t.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[t]).map(s=>s.trim()).filter(s=>s.length>25);
+const words=t=>(t.toLowerCase().match(/[a-z][a-z'-]{2,}/g)||[]).filter(w=>!STOP.has(w));
+const onText=()=>S.src.filter(s=>s.on).map(s=>s.text).join(' ');
+function keyPoints(){const t=onText(),ss=sents(t);if(!t.trim()||!ss.length)return null;const f={};words(t).forEach(w=>f[w]=(f[w]||0)+1);
+ return ss.map((s,i)=>{const w=words(s);return{s,i,v:w.reduce((a,x)=>a+f[x],0)/Math.sqrt(w.length||1)}}).sort((a,b)=>b.v-a.v).slice(0,6).sort((a,b)=>a.i-b.i).map(x=>x.s)}
+function terms(){const f={};words(onText()).forEach(w=>f[w]=(f[w]||0)+1);return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0])}
+function find(q){q=q.trim().toLowerCase();const o=[];if(q.length<2)return o;S.src.filter(s=>s.on).forEach(s=>sents(s.text).forEach(x=>{if(x.toLowerCase().includes(q))o.push({t:s.title,x})}));return o.slice(0,20)}
+const hl=(x,q)=>esc(x).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>');
+function findHTML(){if(NQ.trim().length<2)return empty('Type at least two letters to search the ticked sources.');const r=find(NQ);return r.length?r.map(x=>`<div class='item'><div class='t'><small>${esc(x.t)}</small><div>${hl(x.x,NQ.trim())}</div></div></div>`).join(''):empty('No matches.')}
+function outHTML(){const o=OUT,d=S.cards;
+ if(o.kind==='kp'){const k=keyPoints();return k?`<ul class='md'>${k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class='seg' style='margin-top:12px'>${terms().map(w=>`<span class='tag'>${esc(w)}</span>`).join('')}</div>`:empty('Add and tick a source with some text first.')}
+ if(o.kind==='cards'||o.kind==='test'){if(!d.length)return empty('Add a few flashcards first.');
+  if(o.kind==='cards'){const c=d[o.i%d.length];return `<button class='fc' data-flip='1'>${esc(o.flip?c.a:c.q)}<small>${o.flip?'Answer':'Question'} · tap to flip</small></button><div class='btns'><button class='ghost' data-nav='-1'>←</button><span class='tag'>${o.i%d.length+1}/${d.length}</span><button class='ghost' data-nav='1'>→</button></div>`}
+  if(o.i>=d.length)return `<div class='res'>You got ${o.score} of ${d.length}.</div><div class='btns' style='margin-top:12px'><button class='btn' data-gen='test'>Try again</button></div>`;
+  const c=d[o.i];return `<div class='fc' style='cursor:default'>${esc(o.show?c.a:c.q)}<small>${o.show?'Answer':'Question '+(o.i+1)+' of '+d.length}</small></div><div class='btns'>${o.show?`<button class='btn' data-mark='1'>Got it</button><button class='ghost' data-mark='0'>Missed</button>`:`<button class='btn' data-show='1'>Show answer</button>`}</div>`}
+ return empty('Pick a tool above.')}
+function paint(){const a=$('#nbout'),b=$('#nbfind');if(a)a.innerHTML=outHTML();if(b)b.innerHTML=findHTML()}
+function listen(){const s=window.speechSynthesis;if(!s)return toast('Speech is not supported here');if(s.speaking){s.cancel();return}const k=keyPoints();if(!k)return toast('Tick a source first');s.speak(new SpeechSynthesisUtterance(k.join(' ')))}
+function nb(){const c=S.src.filter(s=>s.on).length;
+ return `<h1>Note<em>book</em></h1><p class='sub'>Keep your notes and readings in one place. Search them, pull out key points, and turn what you learn into flashcards and tests.</p>
+ <div class='two'><div><div class='box'><h2>Sources (${c} of ${S.src.length} used)</h2><form data-form='src'><input name='title' placeholder='Title (e.g. Biology ch. 4)' required><textarea name='text' placeholder='Paste notes or text here' required style='min-height:110px'></textarea><button class='btn'>Add source</button><label class='ghost' style='cursor:pointer'>Upload .txt / .md<input type='file' id='up' accept='.txt,.md,text/plain,text/markdown' multiple hidden></label></form>
+ ${S.src.length?S.src.map(s=>`<div class='item ${s.on?'':'done'}'><button class='chk' data-son='${s.id}' aria-label='Use this source'>${s.on?'✓':''}</button><div class='t'><b>${esc(s.title)}</b><small>${s.text.length.toLocaleString('en')} characters</small></div><button class='x' data-del='src:${s.id}' aria-label='Delete'>✕</button></div>`).join(''):empty('No sources yet.')}</div>
+ <div class='box'><h2>My flashcards (${S.cards.length})</h2><form data-form='card'><input name='q' placeholder='Question or term' required><input name='a' placeholder='Answer' required><button class='btn'>Add</button></form>${S.cards.map(k=>`<div class='item'><div class='t'><b>${esc(k.q)}</b><small>${esc(k.a)}</small></div><button class='x' data-del='cards:${k.id}' aria-label='Delete'>✕</button></div>`).join('')||empty('Write cards as you study.')}</div></div>
+ <div><div class='box'><h2>Search your sources</h2><input id='nbq' placeholder='Find a word or phrase' value='${esc(NQ)}' style='width:100%'><div id='nbfind' style='margin-top:10px'>${findHTML()}</div></div>
+ <div class='box'><h2>Study tools</h2><div class='seg'><button class='ghost' data-gen='kp'>Key points</button><button class='ghost' data-gen='cards'>Flashcards</button><button class='ghost' data-gen='test'>Test me</button><button class='ghost' data-act='listen'>Listen</button></div><div id='nbout'>${outHTML()}</div></div></div></div>`}
+document.addEventListener('input',e=>{if(e.target.id==='nbq'){NQ=e.target.value;paint()}});
+const TABS=[['home','Home'],['scores','Scores'],['tasks','Assignments'],['projects','Projects'],['nb','Notebook'],['mail','Mail']];
+const empty=t=>`<p class="empty">${t}</p>`;
+const bar=p=>`<div class="meter"><i style="width:${p}%"></i></div>`;
+
+function home(){
+ const a=avg(S.scores.map(pct)),open=S.tasks.filter(t=>!t.done),soon=open.filter(t=>days(t.due)<=7).sort((x,y)=>x.due.localeCompare(y.due));
+ const live=S.projects.filter(p=>p.status!=='Shipped');
+ return `<h1>Your term, <em>one place</em></h1><p class="sub">Log scores, hit deadlines, move projects forward and email your teachers. Everything saves in this browser.</p>${hero(a)}${weekStrip()}
+ <div class="grid"><div class="stat"><small>Average score</small><b>${a==null?'–':a+'%'}</b></div><div class="stat"><small>Open assignments</small><b>${open.length}</b></div><div class="stat"><small>Due in 7 days</small><b>${soon.length}</b></div><div class="stat"><small>Projects live</small><b>${live.length}</b></div></div>
+ <div class="two"><div class="box"><h2>Next deadlines</h2>${soon.length?soon.slice(0,5).map(t=>{const d=due(t);return `<div class="item"><div class="t"><b>${esc(t.title)}</b><small>${esc(t.subject)} · ${fmt(t.due)}</small></div><span class="tag ${d[1]}">${d[0]}</span></div>`}).join(''):empty('Nothing due this week. Add assignments in the Assignments tab.')}</div>
+ <div class="box"><h2>Projects</h2>${S.projects.length?S.projects.slice(0,4).map(p=>`<div class="item"><div class="t"><b>${esc(p.name)}</b><small>${esc(p.status)} · ${p.progress}%</small>${bar(p.progress)}</div></div>`).join(''):empty('No projects yet.')}</div></div>
+ ${timerBox()}<div class="foot"><button class="ghost" data-act="sample">Load sample data</button><button class="ghost" data-act="export">Copy backup</button><button class="ghost" data-act="reset">Clear everything</button></div>`}
+
+function scores(){
+ const by={};S.scores.forEach(s=>(by[s.subject]=by[s.subject]||[]).push(pct(s)));
+ return `<h1>Test <em>scores</em></h1><p class="sub">Add every test, quiz or mark. Averages update by subject.</p>
+ <div class="box"><h2>Add a score</h2><form data-form="score"><input name="subject" placeholder="Subject" required><input name="test" placeholder="Test name" required><input name="score" type="number" step="any" min="0" placeholder="Score" required><input name="max" type="number" step="any" min="1" value="100" placeholder="Out of" required><input name="date" type="date" value="${iso(new Date())}" required><button class="btn">Add</button></form></div>
+ ${trend()}${target()}<div class="two"><div class="box"><h2>Subject averages</h2>${Object.keys(by).length?Object.keys(by).map(k=>{const a=avg(by[k]);return `<div class="item"><div class="t"><b>${esc(k)}</b><small>${by[k].length} score${by[k].length>1?'s':''}</small>${bar(a)}</div><span class="sc">${a}%</span></div>`}).join(''):empty('No scores yet.')}</div>
+ <div class="box"><h2>All scores</h2>${S.scores.length?[...S.scores].sort((x,y)=>y.date.localeCompare(x.date)).map(s=>`<div class="item"><div class="t"><b>${esc(s.test)}</b><small>${esc(s.subject)} · ${fmt(s.date)} · ${s.score}/${s.max}</small></div><span class="sc">${pct(s)}%</span><button class="x" data-del="scores:${s.id}" aria-label="Delete">✕</button></div>`).join(''):empty('Nothing logged.')}</div></div>`}
+
+function tasks(){
+ const l=S.tasks.filter(t=>TF==='open'?!t.done:TF==='done'?t.done:TF==='late'?(!t.done&&days(t.due)<0):true).filter(t=>(t.title+' '+t.subject).toLowerCase().includes(TQ.toLowerCase())).sort((a,b)=>(a.done-b.done)||a.due.localeCompare(b.due));
+ return `<h1>Assign<em>ments</em></h1><p class="sub">Tick them off as you go. Overdue and close deadlines turn red.</p>
+ <div class="box"><h2>Add an assignment</h2><form data-form="task"><input name="title" placeholder="What is it?" required><input name="subject" placeholder="Subject" required><input name="due" type="date" value="${iso(Date.now()+864e5*3)}" required><button class="btn">Add</button></form></div>
+ <div class="box"><h2>To do (${S.tasks.filter(t=>!t.done).length} open)</h2><div class="seg">${[['all','All'],['open','Open'],['late','Overdue'],['done','Done']].map(f=>`<button class="ghost ${TF===f[0]?'on':''}" data-tf="${f[0]}">${f[1]}</button>`).join('')}<input id="tq" placeholder="Search" value="${esc(TQ)}" style="flex:1 1 140px;padding:8px 10px"></div>${l.length?l.map(t=>{const d=due(t);return `<div class="item ${t.done?'done':''}"><button class="chk" data-tog="${t.id}" aria-label="Toggle done">${t.done?'✓':''}</button><div class="t"><b>${esc(t.title)}</b><small>${esc(t.subject)} · ${fmt(t.due)}</small></div><span class="tag ${d[1]}">${d[0]}</span><button class="x" data-del="tasks:${t.id}" aria-label="Delete">✕</button></div>`}).join(''):empty('No assignments yet.')}</div>`}
+
+function projects(){
+ return `<h1>Pro<em>jects</em></h1><p class="sub">Track what you are building, how far along it is, and the very next step.</p>
+ <div class="box"><h2>New project</h2><form data-form="proj"><input name="name" placeholder="Project name" required><input name="next" placeholder="Next step"><button class="btn">Add</button></form></div>
+ <div class="box"><h2>Your projects</h2>${S.projects.length?S.projects.map(p=>`<div class="pr"><div class="row"><b style="flex:1 1 160px;overflow-wrap:anywhere">${esc(p.name)}</b><select data-st="${p.id}">${['Idea','Building','Review','Shipped'].map(o=>`<option${o===p.status?' selected':''}>${o}</option>`).join('')}</select><button class="x" data-del="projects:${p.id}" aria-label="Delete">✕</button></div>
+ <div class="row" style="margin-top:8px"><input type="range" min="0" max="100" step="5" value="${p.progress}" data-pg="${p.id}"><span class="tag">${p.progress}%</span></div>${p.next?`<small style="color:var(--mute)">Next: ${esc(p.next)}</small>`:''}</div>`).join(''):empty('No projects yet.')}</div>`}
+
+const TPL={ext:['Request for an extension','Dear Sir/Madam,\n\nI am writing to ask whether I could have a short extension on [assignment]. [Reason]. I can submit it by [date].\n\nThank you for considering this.\n\nKind regards,\n'],
+ q:['Question about [assignment]','Dear Sir/Madam,\n\nI have a question about [assignment]. [Your question]\n\nThank you for your help.\n\nKind regards,\n'],
+ sub:['Submission: [assignment]','Dear Sir/Madam,\n\nPlease find my submission for [assignment] attached.\n\nKind regards,\n'],
+ meet:['Request to meet','Dear Sir/Madam,\n\nCould we find ten minutes this week to talk about [topic]? I am free [times].\n\nKind regards,\n']};
+function mail(){
+ return `<h1>Email your <em>teachers</em></h1><p class="sub">Write here, then open it in your own mail app. This page can’t send or read email itself.</p>
+ <div class="two"><div class="box"><h2>Compose</h2><div class="chips"><button class="ghost" data-tpl="ext">Extension</button><button class="ghost" data-tpl="q">Question</button><button class="ghost" data-tpl="sub">Submit work</button><button class="ghost" data-tpl="meet">Meet</button></div>
+ <form onsubmit="return false"><input id="to" type="email" placeholder="To (teacher email)" list="cl"><datalist id="cl">${S.contacts.map(c=>`<option value="${esc(c.email)}">${esc(c.name)}</option>`).join('')}</datalist><input id="sj" placeholder="Subject"><textarea id="bd" placeholder="Message"></textarea><input id="me" placeholder="Your name (added to the end)" value="${esc(S.me)}"><a class="btn" id="go" href="#">Open in mail app →</a></form></div>
+ <div class="box"><h2>Teacher contacts</h2><form data-form="contact"><input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email" required><button class="btn">Save</button></form>${S.contacts.length?S.contacts.map(c=>`<div class="item"><div class="t"><b>${esc(c.name)}</b><small>${esc(c.email)}</small></div><button class="ghost" data-use="${esc(c.email)}">Use</button><button class="x" data-del="contacts:${c.id}" aria-label="Delete">✕</button></div>`).join(''):empty('Save the emails you use most.')}</div></div>`}
+
+function link(){const g=$('#go');if(!g)return;const me=$('#me').value;S.me=me;save();
+ g.href='mailto:'+encodeURIComponent($('#to').value)+'?subject='+encodeURIComponent($('#sj').value)+'&body='+encodeURIComponent($('#bd').value+(me&&$('#bd').value?me:''));g.target='_top'}
+
+function render(){
+ $('#tabs').innerHTML=TABS.map(t=>`<button class="tab ${t[0]===T?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('');
+ $('#app').innerHTML={home,scores,tasks,projects,nb,mail}[T]();if(T==='mail')link()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.tab){T=d.tab;render();scrollTo(0,0)}
+ else if(d.del){const[k,i]=d.del.split(':');S[k]=S[k].filter(x=>x.id!==i);save();render()}
+ else if(d.tog){const t=S.tasks.find(x=>x.id===d.tog);t.done=!t.done;save();render()}
+ else if(d.tpl){const t=TPL[d.tpl];$('#sj').value=t[0];$('#bd').value=t[1];link()}
+ else if(d.use){$('#to').value=d.use;link()}
+ else if(d.act==='sample'){const n=Date.now(),D=k=>iso(n+864e5*k);
+  S.scores.push(...[['Maths','Algebra quiz',42,50,-12],['Maths','Unit test',71,100,-3],['Physics','Lab report',18,20,-8],['English','Essay',64,100,-5]].map(r=>({id:uid(),subject:r[0],test:r[1],score:r[2],max:r[3],date:D(r[4])})));
+  S.tasks.push(...[['Chapter 5 problems','Maths',2],['Lab write-up','Physics',5],['Poem analysis','English',-1]].map(r=>({id:uid(),title:r[0],subject:r[1],due:D(r[2]),done:false})));
+  S.projects.push({id:uid(),name:'Science fair model',status:'Building',progress:40,next:'Test the circuit'});save();render()}
+ else if(d.act==='reset'){if(b.dataset.sure){S={scores:[],tasks:[],projects:[],contacts:[],me:''};save();render()}else{b.dataset.sure=1;b.textContent='Tap again to confirm'}}
+ else if(d.tf){TF=d.tf;render()}
+ else if(d.son){const s=S.src.find(x=>x.id===d.son);s.on=s.on?0:1;save();render()}
+ else if(d.gen){OUT={kind:d.gen,i:0,flip:0,show:0,score:0};paint()}
+ else if(d.flip){OUT.flip=OUT.flip?0:1;paint()}
+ else if(d.nav){const L=S.cards.length;if(L){OUT.i=(OUT.i+(+d.nav)+L)%L;OUT.flip=0;paint()}}
+ else if(d.show){OUT.show=1;paint()}
+ else if(d.mark){if(d.mark==='1')OUT.score++;OUT.i++;OUT.show=0;paint()}
+ else if(d.act==='listen')listen()
+ else if(d.act==='tstart')tstart()
+ else if(d.act==='t25')tset(1500)
+ else if(d.act==='t5')tset(300)
+ else if(d.act==='calc')calc()
+ else if(d.act==='export'){const j=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(()=>b.textContent='Copied',()=>b.textContent='Copy blocked')}
+});
+document.addEventListener('submit',e=>{const f=e.target.dataset.form;if(!f)return;e.preventDefault();const v=Object.fromEntries(new FormData(e.target));
+ if(f==='score')S.scores.push({id:uid(),subject:v.subject.trim(),test:v.test.trim(),score:+v.score,max:+v.max,date:v.date});
+ if(f==='task')S.tasks.push({id:uid(),title:v.title.trim(),subject:v.subject.trim(),due:v.due,done:false});
+ if(f==='proj')S.projects.push({id:uid(),name:v.name.trim(),status:'Idea',progress:0,next:(v.next||'').trim()});
+ if(f==='contact')S.contacts.push({id:uid(),name:v.name.trim(),email:v.email.trim()});
+ if(f==='card')S.cards.push({id:uid(),q:v.q.trim(),a:v.a.trim()});
+ if(f==='src')S.src.push({id:uid(),title:v.title.trim(),text:v.text.trim().slice(0,40000),on:1});
+ save();render();toast('Saved')});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(e.target.id==='up'){[...e.target.files].forEach(f=>f.text().then(t=>{S.src.push({id:uid(),title:f.name.replace(/\.[^.]+$/,''),text:t.slice(0,40000),on:1});save();render()}))}
+ if(d.st){S.projects.find(p=>p.id===d.st).status=e.target.value;if(e.target.value==='Shipped')S.projects.find(p=>p.id===d.st).progress=100;save();render()}
+ if(d.pg){S.projects.find(p=>p.id===d.pg).progress=+e.target.value;save();render()}});
+document.addEventListener('input',e=>{if(['to','sj','bd','me'].includes(e.target.id))link();if(e.target.id==='tq'){TQ=e.target.value;render();const q=$('#tq');q.focus();q.setSelectionRange(TQ.length,TQ.length)}});
+render();
+</script>
+</body>
+</html>
